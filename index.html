@@ -355,3 +355,73 @@ footer{margin:44px 0 30px;text-align:center;color:var(--ink3);font-size:13px;lin
           <div class="add-form">
             <input type="text" id="valName" placeholder="Item — e.g. Gold bangle" maxlength="40" aria-label="Item name">
             <input type="number" id="valAmt" placeholder="Value ₹" min="0" max="99999999" aria-label="Value in rupees">
+            <select id="valWhere" aria-label="Where it is kept"><option value="home">At home</option><option value="locker">Bank locker</option></select>
+            <button class="btn btn-pri" type="button" id="valAddBtn">Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="ins-card">
+        <span class="eyebrow">HOME INSURANCE</span>
+        <h3>Is the flat insured?</h3>
+        <div class="big"><span id="insAtHome">₹1,48,000</span> <span>worth of valuables sits at home</span></div>
+        <p id="insTxt">No home insurance on file. A basic home policy for a 1BHK in Bengaluru typically costs ₹3,000–₹6,000 a year and covers theft, fire and burst pipes. Worth a quote before your Ooty trip.</p>
+        <button class="btn btn-sec" type="button" id="insBtn" style="margin-top:14px">I have insurance — mark it done</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- EMERGENCY -->
+  <section id="emSec">
+    <div class="sec-h"><span class="n">04</span><h2>Emergency numbers — one tap away</h2></div>
+    <p class="sec-sub">Save this page to your home screen. In a real emergency, you won&rsquo;t want to be searching for a number.</p>
+    <div class="em-grid" id="emGrid"></div>
+    <div style="margin-top:16px">
+      <div class="sec-h"><h3 style="font-size:20px">People to call first</h3></div>
+      <div id="iceList"></div>
+    </div>
+    <div class="em-card alert" style="margin-top:16px">
+      <span class="num">If you come home to a break-in</span>
+      <b>Do not go inside.</b>
+      <span>Step back, call 112 from outside, and wait. A burglar still inside is far more dangerous than anything they can steal. Do not touch anything until the police arrive.</span>
+    </div>
+  </section>
+
+  <!-- KNOW THE SIGNS -->
+  <section id="signSec">
+    <div class="sec-h"><span class="n">05</span><h2>Know the signs</h2></div>
+    <p class="sec-sub">Four situations worth recognising in seconds — not after Googling them.</p>
+    <div class="sign-grid" id="signGrid"></div>
+  </section>
+  <!-- PHOTO BAND + GUIDES -->
+  <div class="photoband">
+    <img src="homesafe-flatlay.webp" alt="Padlock, keys, torch and home documents on a wooden table" onerror="this.style.display='none'">
+    <div class="cap"><h3>Small habits, big safety.</h3><p>Most break-ins are crimes of opportunity — a dark flat, an open window, a key under the mat.</p></div>
+  </div>
+
+  <section id="guideSec">
+    <div class="sec-h"><span class="n">06</span><h2>Guides — in plain words</h2></div>
+    <p class="sec-sub">Tap a guide to read it. No jargon, no scare tactics — just what to do and why.</p>
+    <div class="guide-grid" id="guideGrid"></div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="setSec">
+    <div class="sec-h"><span class="n">07</span><h2>Settings &amp; your data</h2></div>
+    <div class="set-card">
+      <div class="row">
+        <label for="homeName">Home name</label>
+        <input type="text" id="homeName" value="My BTM flat" maxlength="40">
+        <button class="btn btn-sec" type="button" id="saveHomeBtn">Save</button>
+      </div>
+      <div class="row">
+        <button class="btn btn-pri" type="button" id="copyBtn">Copy my safety summary</button>
+        <button class="btn btn-sec" type="button" id="removeSamplesBtn">Remove sample data</button>
+        <button class="btn btn-ghost danger" type="button" id="eraseBtn">Erase everything</button>
+      </div>
+      <p class="tiny" style="margin-top:12px">Everything lives only on this device (localStorage). No account, no uploads, no tracking. Sample entries are marked &ldquo;Sample&rdquo; — remove them and make it yours.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
