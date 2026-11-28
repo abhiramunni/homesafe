@@ -1,0 +1,8 @@
+HomeSafe — publish manifest
+Repo: abhiramunni/homesafe
+Files: README.md, homesafe-hero.webp, homesafe-flatlay.webp,
+  index.html (assembled from pubchunks p01..p18, in order),
+  qa-test.js, .nojekyll, LICENSE, MANIFEST.txt
+index-publish.html: 66451 bytes (verify after assembly: same byte count,
+  starts with <!DOCTYPE html>, ends with </html>)
+QA: 97/97 headless jsdom assertions, node --check clean, 0 jsdom errors.
