@@ -510,3 +510,39 @@ var AREAS = [
     { id:'v4', t:'Serial numbers of laptop, phone and camera are written down', w:'Without a serial number, the police cannot prove a recovered item is yours.', done:false },
     { id:'v5', t:'Home insurance covers theft — check the policy', w:'Many policies exclude theft without forced entry. Read the one line that matters.', done:false } ] },
   { id:'fire', name:'Fire & gas', icon:'M12 3s5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 1-3.5S9 11 10 11c0-3 2-8 2-8z', checks:[
+    { id:'f1', t:'Smoke alarm works — press the test button monthly', w:'Most people discover a dead alarm during the fire it was meant to warn about.', done:false },
+    { id:'f2', t:'Gas regulator is switched off when you travel', w:'A slow leak over a week of closed windows is how kitchens explode.', done:true },
+    { id:'f3', t:'No charging phones left on the bed overnight', w:'A hot charger under a pillow is a small fire waiting for you to fall asleep.', done:true },
+    { id:'f4', t:'Fire extinguisher is in date — or a bucket of sand by the kitchen', w:'Water on an oil fire makes it worse. Sand or a lid smothers it.', done:false },
+    { id:'f5', t:'Everyone at home knows the way out in the dark', w:'Smoke makes a familiar home unrecognisable. Walk the exit once, in the dark.', done:false } ] },
+  { id:'water', name:'Water & electricity', icon:'M13 2 L4 14h6l-1 8 9-12h-6z', checks:[
+    { id:'e1', t:'Main water valve is shut when you leave for days', w:'A burst pipe can flood a flat in hours and nobody will know for a week.', done:false },
+    { id:'e2', t:'Geyser and iron are switched off at the plug', w:'Standby heat over days is a fire risk and a slow waste of money.', done:true },
+    { id:'e3', t:'No leaking taps — a leak can flood a flat in a day', w:'A drip you ignore at home becomes a flood when you are in Ooty.', done:true },
+    { id:'e4', t:'MCB / main switch is labelled so anyone can cut power', w:'In a short circuit, nobody has time to guess which switch is which.', done:false } ] },
+  { id:'neighbours', name:'Neighbours & society', icon:'M3 11l9-7 9 7 M5 10v10h5v-6h4v6h5V10', checks:[
+    { id:'n1', t:'A neighbour has your number and your travel dates', w:'One trusted neighbour is a better alarm than any camera.', done:false },
+    { id:'n2', t:"Society security has your flat number and vehicle details", w:'Security cannot watch for your flat if they do not know which one is yours.', done:true },
+    { id:'n3', t:"CCTV covers your floor's corridor — check it works", w:'Half the building cameras in India are either off or recording nothing. Ask, do not assume.', done:false },
+    { id:'n4', t:'You know your local police station\u2019s number', w:'112 works everywhere, but the station number gets a beat constable to your gate.', done:false } ] }
+];
+
+var AWAY_SEED = [
+  { id:'a1', t:'Tell a neighbour your dates and leave a spare key', w:'So someone real is watching, not just a camera.', done:false },
+  { id:'a2', t:'Stop the newspaper and milk for those days', w:'A pile at the door is a sign that says nobody is home.', done:false },
+  { id:'a3', t:'Set the timer light for 6:30 PM – 10:30 PM', w:'One light, on a timer, every evening.', done:false },
+  { id:'a4', t:'Turn off the gas regulator and main water valve', w:'Two taps. Two minutes. No leak, no flood while you are away.', done:false },
+  { id:'a5', t:'Unplug the TV, geyser and charger bricks', w:'Standby power over a week is a fire risk and a waste.', done:true },
+  { id:'a6', t:'Move valuables to the locker', w:'Take the gold and the laptop out of the equation.', done:false },
+  { id:'a7', t:'Lock every window and the balcony door', w:'Do a slow walk-through — every window, every latch, out loud.', done:false },
+  { id:'a8', t:'Keep the car in the usual spot — or tell security', w:'A car that never moves is another sign. If it stays, say so.', done:true }
+];
+
+var VAL_SEED = [
+  { id:'vl1', name:'Lenovo LOQ laptop', amt:85000, where:'home', sample:true },
+  { id:'vl2', name:'Gold chain', amt:60000, where:'locker', sample:true },
+  { id:'vl3', name:'DSLR camera', amt:45000, where:'home', sample:true },
+  { id:'vl4', name:'Watch', amt:18000, where:'home', sample:true }
+];
+
+var EMERGENCY = [
