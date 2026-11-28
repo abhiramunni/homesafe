@@ -486,3 +486,27 @@ var AREAS = [
     { id:'d2', t:'Door frame is solid — no gaps or loose hinges', w:'A strong lock in a weak frame is decoration. Push the door: it should not flex.', done:true },
     { id:'d3', t:'Spare keys are NOT under the mat or in a flowerpot', w:'That is the first place anyone looks. Leave a spare with a person, not a place.', done:true },
     { id:'d4', t:'Balcony / back door locks from inside', w:'Back doors get forgotten. Lock them the same way you lock the front.', done:false },
+    { id:'d5', t:'Gate lock works and the gate closes on its own', w:'A gate that hangs open tells the street the house is careless.', done:false } ] },
+  { id:'windows', name:'Windows & balcony', icon:'M4 4h16v16H4z M4 12h16 M12 4v16', checks:[
+    { id:'w1', t:'Ground-floor windows have grills or locks', w:'Most entries in Indian homes are through a window, not the front door.', done:true },
+    { id:'w2', t:'Balcony door is locked when you leave', w:'Balconies connect flats. A thief can step across from the next balcony.', done:false },
+    { id:'w3', t:'No ladder, stool or gas cylinder left near a window', w:'Anything climbable next to a window is a staircase you built for someone else.', done:false },
+    { id:'w4', t:'Curtains hide valuables from the street', w:'A laptop glowing on a desk is an invitation. Close the curtains when you go out.', done:true },
+    { id:'w5', t:'Window latches actually catch — test each one', w:'Old latches look shut and are not. Push each window after latching it.', done:false } ] },
+  { id:'keys', name:'Keys & who has them', icon:'M14 3a5 5 0 1 0 2 9.6V15l2 2v2h2v2h3v-3l-2-2v-2.4A5 5 0 0 0 14 3z', checks:[
+    { id:'k1', t:'You know exactly who holds a copy of your keys', w:'If you cannot list every copy, you do not control your locks.', done:true },
+    { id:'k2', t:"Old tenant's / previous flatmate's keys were changed", w:'Locks are cheap. Wondering who still has a key is expensive.', done:false },
+    { id:'k3', t:'A trusted neighbour has a spare — not the watchman alone', w:'A neighbour you know will check on the flat. A stranger with a key is just a key out there.', done:true },
+    { id:'k4', t:'Keys are never labelled with your address', w:'A lost labelled key is a map to your front door.', done:false } ] },
+  { id:'lights', name:'Lights & looking lived-in', icon:'M9 18h6 M10 21h4 M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z', checks:[
+    { id:'l1', t:'A timer light switches on at dusk when you are away', w:'One light on a timer, 6:30–10:30 PM, is the cheapest security you can buy.', done:false },
+    { id:'l2', t:'No piled-up newspapers or milk packets at the door', w:'A growing pile is a public announcement that nobody is home.', done:true },
+    { id:'l3', t:'A radio or TV is sometimes on in the evening', w:'Sound and flicker make a flat feel occupied from the corridor.', done:false },
+    { id:'l4', t:'Curtains move — not frozen shut for days', w:'Curtains in the same position for a week tell a watcher the same story as the newspapers.', done:false } ] },
+  { id:'valuables', name:'Valuables & documents', icon:'M5 8h14v11H5z M5 8l2-4h10l2 4 M9 12h6', checks:[
+    { id:'v1', t:'Gold and cash are in a locker, not at home', w:'A home safe is a box a thief carries away. A bank locker is not.', done:true },
+    { id:'v2', t:'Laptop is locked away or cabled when you travel', w:'Laptops are the first thing taken because they are the easiest to sell.', done:false },
+    { id:'v3', t:'Important papers are scanned and stored off-site', w:'Passport, RC, sale deed — a scan in your email beats a wet original in a drawer.', done:true },
+    { id:'v4', t:'Serial numbers of laptop, phone and camera are written down', w:'Without a serial number, the police cannot prove a recovered item is yours.', done:false },
+    { id:'v5', t:'Home insurance covers theft — check the policy', w:'Many policies exclude theft without forced entry. Read the one line that matters.', done:false } ] },
+  { id:'fire', name:'Fire & gas', icon:'M12 3s5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 1-3.5S9 11 10 11c0-3 2-8 2-8z', checks:[
