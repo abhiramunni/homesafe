@@ -49,3 +49,45 @@ a{color:var(--terra)}
 header{position:sticky;top:0;z-index:60;background:rgba(250,243,231,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .hd-in{display:flex;align-items:center;gap:12px;padding:13px 0}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+
+.logo .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#d9a441,#c05b2e);display:flex;align-items:center;justify-content:center;flex:none}
+.logo b{font-family:Fraunces,serif;font-size:22px;font-weight:800}
+.logo small{display:block;font-size:10px;letter-spacing:.16em;color:var(--bronze);font-weight:800}
+.score-chip{margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700;box-shadow:var(--shadow2)}
+.score-chip .dot{width:10px;height:10px;border-radius:50%;background:var(--amber)}
+.score-chip.good .dot{background:var(--gold)} .score-chip.bad .dot{background:var(--rust)}
+/* ---------- hero ---------- */
+.hero{position:relative;border-radius:0 0 28px 28px;overflow:hidden}
+.hero .ph{position:relative;height:400px;overflow:hidden}
+.hero .ph img{width:100%;height:100%;object-fit:cover;animation:kb 24s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.09) translate(-1.2%,-1.5%)}}
+.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(36,26,16,.05) 40%,rgba(36,26,16,.62))}
+.hero .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 22px 22px;color:#fdf6e7;z-index:2}
+.hero .cap h1{font-size:clamp(32px,5.4vw,54px);color:#fdf6e7;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.hero .cap p{margin-top:8px;font-size:16px;color:#f3e3c2;max-width:560px}
+.score-card{position:relative;z-index:3;margin:-64px 20px 0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:22px;display:grid;grid-template-columns:190px 1fr;gap:22px;align-items:center}
+.ring-wrap{position:relative;width:170px;height:170px;margin:0 auto}
+.ring-wrap svg{transform:rotate(-90deg)}
+.ring-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-num b{font-family:Fraunces,serif;font-size:44px;font-weight:800;line-height:1}
+.ring-num span{font-size:12px;color:var(--ink3);font-weight:600;margin-top:2px}
+.score-body h2{font-size:26px}
+.score-body .grade{display:inline-block;margin-top:8px;background:var(--soft);border:1px solid #e8c98a;color:#7a5514;font-weight:800;font-size:13px;padding:5px 12px;border-radius:99px}
+.score-body p{margin-top:10px;color:var(--ink2);font-size:15px}
+.score-body .cta{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:99px;padding:11px 18px;font-size:14px;font-weight:700;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
+.btn:active{transform:scale(.97)}
+.btn-pri{background:linear-gradient(135deg,#d9a441,#c05b2e);color:#fff;box-shadow:0 6px 18px rgba(192,91,46,.35)}
+.btn-sec{background:var(--paper2);color:var(--ink);border:1px solid var(--line)}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--ink2)}
+/* ---------- stats strip ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 20px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow2)}
+.stat .lbl{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.stat b{display:block;font-family:Fraunces,serif;font-size:26px;margin-top:4px}
+.stat span{font-size:13px;color:var(--ink2)}
+/* ---------- sections ---------- */
+section{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.sec-h h2{font-size:26px}
+.sec-h .n{font-family:Fraunces,serif;font-size:15px;color:var(--bronze);font-weight:800}
