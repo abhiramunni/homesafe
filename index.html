@@ -608,3 +608,67 @@ function inr(n){ return '₹' + Number(n || 0).toLocaleString('en-IN'); }
 function todayLocal(){ var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
 function parseLocal(iso){ var p = String(iso || '').split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
 var WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+var MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function fmtDate(iso){ var d = parseLocal(iso); return WD[d.getDay()] + ', ' + d.getDate() + ' ' + MO[d.getMonth()] + ' ' + d.getFullYear(); }
+function fmtShort(d){ return d.getDate() + ' ' + MO[d.getMonth()]; }
+function safeScroll(el){ try { if (el && el.scrollIntoView) el.scrollIntoView({ behavior:'smooth', block:'start' }); } catch(e) {} }
+function toast(msg){ var t = $('toast'); if (!t) return; t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove('show'); }, 2600); }
+function areaStats(a){
+  var total = a.checks.length, done = 0;
+  a.checks.forEach(function(c){ if (state.areas[a.id][c.id]) done++; });
+  return { total:total, done:done, pct: total ? done / total : 0 };
+}
+function totals(){
+  var total = 0, done = 0;
+  AREAS.forEach(function(a){ var s = areaStats(a); total += s.total; done += s.done; });
+  return { total:total, done:done, pct: total ? done / total : 0 };
+}
+function gradeFor(pct){
+  if (pct >= 0.8) return { g:'WELL GUARDED', h:'Well guarded — nicely done.', cls:'good' };
+  if (pct >= 0.6) return { g:'MOSTLY SAFE', h:'Mostly safe — a few jobs left.', cls:'good' };
+  if (pct >= 0.4) return { g:'A FEW GAPS', h:'A few gaps — worth an hour this weekend.', cls:'' };
+  return { g:'NEEDS ATTENTION', h:'Needs attention — start with the doors.', cls:'bad' };
+}
+function weakestArea(){
+  var w = null;
+  AREAS.forEach(function(a){ var s = areaStats(a); if (!w || s.pct < w.s.pct) w = { a:a, s:s }; });
+  return w;
+}
+
+/* ---------- render: score ---------- */
+function renderScore(){
+  var t = totals(), pct = Math.round(t.pct * 100), g = gradeFor(t.pct);
+  var C = 339.3, off = (C * (1 - t.pct)).toFixed(1);
+  $('scoreRing').setAttribute('stroke-dashoffset', off);
+  $('scorePct').textContent = pct + '%';
+  $('scoreHead').textContent = g.h;
+  $('scoreGrade').textContent = g.g;
+  var w = weakestArea();
+  $('scoreLine').innerHTML = 'You have done <b>' + t.done + ' of ' + t.total + ' checks</b>. Weakest area: <b>' + esc(w.a.name) + ' — ' + w.s.done + ' of ' + w.s.total + '</b>. The quickest wins are a timer light and telling one neighbour your travel dates.';
+  $('scoreChipTxt').textContent = 'Score ' + pct + '%';
+  $('scoreChip').className = 'score-chip' + (g.cls ? ' ' + g.cls : '');
+  $('statScore').textContent = pct + '%';
+  $('statScoreSub').textContent = t.done + ' of ' + t.total + ' checks done';
+}
+
+/* ---------- render: away ---------- */
+function awayStats(){
+  var done = 0;
+  AWAY_SEED.forEach(function(c){ if (state.away[c.id]) done++; });
+  return { total:AWAY_SEED.length, done:done };
+}
+function renderAway(){
+  var tr = state.trip;
+  $('tripName').textContent = tr.name || 'Trip away';
+  var dep = parseLocal(tr.dep), ret = parseLocal(tr.ret);
+  if (ret < dep) ret = dep;
+  var nights = Math.max(0, Math.round((ret - dep) / 86400000));
+  $('tripDates').textContent = 'Leaving ' + fmtDate(tr.dep) + ' · Back ' + fmtDate(tr.ret) + ' · ' + nights + (nights === 1 ? ' night' : ' nights') + ' away';
+  $('statAwaySub').textContent = (tr.name || 'Trip') + ' · ' + fmtShort(dep);
+  var a = awayStats();
+  $('awayBar').style.width = Math.round(a.done / a.total * 100) + '%';
+  $('awayProgTxt').textContent = a.done + ' of ' + a.total + ' away jobs done — ' + (a.total - a.done) + ' left before you leave.';
+  $('statAwayChk').textContent = a.done + ' / ' + a.total;
+  var html = '';
+  AWAY_SEED.forEach(function(c){
+    var done = !!state.away[c.id];
