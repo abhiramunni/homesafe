@@ -724,3 +724,90 @@ function renderValuables(){
   $('insAtHome').textContent = inr(atHome);
   $('insTxt').textContent = state.insurance
     ? 'Marked as insured. Keep the policy number with your scanned documents — and check the theft clause once a year.'
+
+    : 'No home insurance on file. A basic home policy for a 1BHK in Bengaluru typically costs ₹3,000–₹6,000 a year and covers theft, fire and burst pipes. Worth a quote before your Ooty trip.';
+  $('insBtn').textContent = state.insurance ? 'Insured — tap to undo' : 'I have insurance — mark it done';
+}
+
+/* ---------- render: emergency / signs / guides ---------- */
+function renderEmergency(){
+  var html = '';
+  EMERGENCY.forEach(function(e){
+    html += '<a class="em-card" href="tel:' + e.num + '"><div class="num">' + e.num + '</div><b>' + esc(e.name) + '</b><span>' + esc(e.sub) + '</span></a>';
+  });
+  $('emGrid').innerHTML = html;
+  var ice = '';
+  state.ice.forEach(function(p){
+    ice += '<div class="ice-row"><span class="av">' + esc(p.name.charAt(0)) + '</span><div class="who"><b>' + esc(p.name) + (p.sample ? ' <span class="pill ghost">SAMPLE</span>' : '') + '</b><span>First call in an emergency</span></div>'
+      + '<input type="tel" data-ice="' + p.id + '" placeholder="Add number" value="' + esc(p.num) + '" aria-label="Phone number for ' + esc(p.name) + '"></div>';
+  });
+  $('iceList').innerHTML = ice;
+}
+function renderSigns(){
+  var html = '';
+  SIGNS.forEach(function(s){
+    html += '<div class="sign"><h3>' + esc(s.t) + '</h3><p>' + esc(s.p) + '</p><div class="do">Do this: ' + esc(s.d) + '</div></div>';
+  });
+  $('signGrid').innerHTML = html;
+}
+function renderGuides(){
+  var html = '';
+  GUIDES.forEach(function(g, i){
+    html += '<button class="guide" type="button" data-guide="' + i + '"><span class="k">' + esc(g.k) + '</span><h3>' + esc(g.t) + '</h3><p>Tap to read — two minutes, plain words.</p></button>';
+  });
+  $('guideGrid').innerHTML = html;
+}
+
+function renderAll(){
+  renderScore(); renderAway(); renderAreas(); renderValuables(); renderEmergency(); renderSigns(); renderGuides();
+  $('homeName').value = state.homeName || '';
+  tick();
+}
+
+/* ---------- countdown ---------- */
+function tick(){
+  var dep = parseLocal(state.trip.dep);
+  var now = new Date();
+  /* Days = whole calendar days from today to departure (stable all day). */
+  var d = Math.max(0, Math.round((dep - todayLocal()) / 86400000));
+  var diff = dep.getTime() - now.getTime();
+  if (diff < 0) diff = 0;
+  var h = Math.floor(diff % 86400000 / 3600000);
+  var m = Math.floor(diff % 3600000 / 60000);
+  var s = Math.floor(diff % 60000 / 1000);
+  var pad = function(n){ return (n < 10 ? '0' : '') + n; };
+  if ($('cdD')) $('cdD').textContent = d;
+  if ($('cdH')) $('cdH').textContent = pad(h);
+  if ($('cdM')) $('cdM').textContent = pad(m);
+  if ($('cdS')) $('cdS').textContent = pad(s);
+  if ($('statAway')) $('statAway').textContent = d + (d === 1 ? ' day' : ' days');
+}
+setInterval(tick, 1000);
+
+/* ---------- interactions ---------- */
+document.addEventListener('click', function(ev){
+  var t = ev.target;
+  /* Checkbox toggles are handled ONLY by the change listener below.
+     (A label click fires both a label click and the input's activation;
+     handling both double-toggles the state — the FairDeal lesson.) */
+  var tog = t.closest ? t.closest('[data-toggle]') : null;
+  if (tog) {
+    var area = tog.closest('.area');
+    if (area) area.classList.toggle('open');
+    return;
+  }
+  var del = t.closest ? t.closest('[data-delval]') : null;
+  if (del) {
+    var vid = del.getAttribute('data-delval');
+    state.valuables = state.valuables.filter(function(v){ return v.id !== vid; });
+    save(); renderValuables(); toast('Item removed.');
+    return;
+  }
+  var gd = t.closest ? t.closest('[data-guide]') : null;
+  if (gd) {
+    var g = GUIDES[+gd.getAttribute('data-guide')];
+    $('sheetTitle').textContent = g.t;
+    $('sheetBody').innerHTML = g.b;
+    $('sheet').classList.add('open');
+    return;
+  }
