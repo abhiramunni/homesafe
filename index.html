@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HomeSafe — Your Home, Safe While You're Away</title>
+<meta name="description" content="A home security audit and away-mode planner: 36 plain-words checks, a security score, valuables ledger and emergency numbers — all saved on your device.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#faf3e7; --paper2:#f3e7cf; --card:#fffdf7; --line:#e5d5b8;
+  --ink:#2a1f16; --ink2:#5d4b38; --ink3:#8a755c;
+  --bronze:#a97a35; --gold:#d9a441; --amber:#e08a1e; --terra:#c05b2e; --rust:#a63d1f;
+  --good:#8a6d2f; --soft:#f7ecd4;
+  --shadow:0 10px 30px rgba(42,31,22,.10); --shadow2:0 4px 14px rgba(42,31,22,.08);
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:650;letter-spacing:-.01em;line-height:1.12}
+img{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:15px;color:var(--ink)}
+a{color:var(--terra)}
+::selection{background:var(--gold);color:var(--ink)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--bronze)}
+.muted{color:var(--ink2)} .small{font-size:13px} .tiny{font-size:12px;color:var(--ink3)}
+/* ---------- intro ---------- */
+#intro{position:fixed;inset:0;z-index:200;background:#241a10;color:#f7ead0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;transition:opacity .6s ease,visibility .6s}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+#intro .shield{width:92px;height:92px;margin-bottom:22px}
+#intro .shield path{stroke:#d9a441;stroke-width:2.4;fill:none;stroke-dasharray:320;stroke-dashoffset:320;animation:draw 1.6s ease forwards}
+#intro .shield circle{fill:#d9a441;opacity:0;animation:pop .5s ease 1.2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{to{opacity:1}}
+#intro h1{font-size:52px;font-weight:800;color:#fbf3df;letter-spacing:.01em}
+#intro h1 span{display:inline-block;opacity:0;transform:translateY(14px);animation:rise .6s ease forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+#intro p{margin-top:10px;font-size:16px;color:#d8c49a;opacity:0;animation:rise .6s ease .7s forwards}
+#intro .bar{width:180px;height:3px;background:#4a3a26;border-radius:99px;margin-top:30px;overflow:hidden}
+#intro .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#d9a441,#c05b2e);animation:fill 3.4s ease forwards}
+@keyframes fill{to{width:100%}}
+#intro .skip{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);background:rgba(247,234,208,.12);border:1px solid rgba(247,234,208,.35);color:#f7ead0;padding:9px 18px;border-radius:99px;font-size:13px;font-weight:600}
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:60;background:rgba(250,243,231,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd-in{display:flex;align-items:center;gap:12px;padding:13px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
