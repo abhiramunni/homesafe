@@ -133,3 +133,52 @@ section{margin-top:34px}
 .a-chk:first-child{border-top:none}
 .a-chk input{position:absolute;opacity:0;pointer-events:none}
 .a-chk .box{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid #cbb28a;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:background .2s ease,border-color .2s ease;background:#fff}
+
+.a-chk .box svg{opacity:0;transform:scale(.6);transition:opacity .15s ease,transform .15s ease}
+.a-chk.done .box{background:var(--bronze);border-color:var(--bronze)}
+.a-chk.done .box svg{opacity:1;transform:scale(1)}
+.a-chk .t{font-size:15px;font-weight:600;line-height:1.35}
+.a-chk.done .t{color:var(--ink3);text-decoration:line-through}
+.a-chk .w{display:block;font-size:13px;color:var(--ink2);font-weight:400;margin-top:2px}
+.a-chk.done .w{text-decoration:none}
+
+/* ---------- valuables ---------- */
+.val-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:16px;align-items:start}
+.ledger{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow2);overflow:hidden}
+.ledger .row{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.ledger .row:last-child{border-bottom:none}
+.ledger .row .nm{flex:1;min-width:0}
+.ledger .row .nm b{font-size:15px;display:block}
+.ledger .row .nm span{font-size:12.5px;color:var(--ink3)}
+.ledger .row .amt{font-family:Fraunces,serif;font-weight:800;font-size:17px;white-space:nowrap}
+.pill{font-size:11.5px;font-weight:800;letter-spacing:.06em;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.pill.home{background:#fbeed3;color:#7a5514}
+.pill.locker{background:#efe3c8;color:#5d4b38}
+.pill.ghost{background:var(--paper2);color:var(--ink2)}
+.icon-btn{background:none;border:1px solid var(--line);border-radius:9px;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;color:var(--ink2);flex:none}
+.icon-btn:hover{border-color:var(--terra);color:var(--terra)}
+.ledger .tot{display:flex;justify-content:space-between;padding:14px 18px;background:var(--soft);font-weight:700}
+.ledger .tot span:last-child{font-family:Fraunces,serif;font-size:18px}
+.ins-card{background:linear-gradient(135deg,#fdf6e3,#f6e3bd);border:1px solid #e8c98a;border-radius:var(--r);padding:20px;box-shadow:var(--shadow2)}
+.ins-card h3{font-size:20px}
+.ins-card p{margin-top:8px;font-size:14.5px;color:var(--ink2)}
+.ins-card .big{font-family:Fraunces,serif;font-size:30px;font-weight:800;margin-top:10px}
+.ins-card .big span{font-size:14px;color:var(--ink2);font-family:Inter,sans-serif;font-weight:600}
+.add-form{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.add-form input,.add-form select{padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:#fff;flex:1;min-width:120px}
+.add-form input:focus,.add-form select:focus{outline:2px solid var(--gold);outline-offset:1px}
+/* ---------- emergency ---------- */
+.em-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.em-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow2);text-decoration:none;color:var(--ink);display:block}
+.em-card:hover{border-color:var(--bronze)}
+.em-card .num{font-family:Fraunces,serif;font-size:30px;font-weight:800;color:var(--terra)}
+.em-card b{display:block;font-size:15px;margin-top:2px}
+.em-card span{font-size:13px;color:var(--ink2)}
+.em-card.alert{background:#2e2113;color:#f7ead0;border-color:#2e2113}
+.em-card.alert .num{color:#f6c453}
+.em-card.alert span{color:#d8c49a}
+.ice-row{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
+.ice-row .av{flex:none;width:40px;height:40px;border-radius:50%;background:var(--soft);border:1px solid #ecd9ac;display:flex;align-items:center;justify-content:center;font-family:Fraunces,serif;font-weight:800;color:var(--bronze)}
+.ice-row .who{flex:1;min-width:0}
+.ice-row .who b{display:block;font-size:15px}
+.ice-row .who span{font-size:13px;color:var(--ink2)}
