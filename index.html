@@ -565,3 +565,46 @@ var GUIDES = [
   { k:'LOCKS', t:'Deadbolt vs latch', b:'<p>A latch is the spring bolt that clicks when you shut the door. It can be slipped open with a stiff card in seconds.</p><p>A deadbolt is the solid bolt you turn with a key. It cannot be slipped — it has to be forced or picked.</p><ol><li>If your main door has only a latch, add a deadbolt. A decent one costs ₹800–₹2,000 fitted.</li><li>Turn the deadbolt every time you leave, and every night. A deadbolt you do not use is a decoration.</li><li>Check the strike plate screws — they should be 7 cm long, biting into the wall frame, not just the door frame.</li></ol><p><b>Plain words:</b> latch = keeps the door shut. Deadbolt = keeps people out.</p>' },
   { k:'CCTV', t:'CCTV on a budget', b:'<p>You do not need a 16-camera system. One good camera over the front door and one over the balcony covers most flats.</p><ol><li>Buy a camera with night vision and a microSD card slot — ₹1,500–₹3,000 each is enough.</li><li>Point it at the approach, not the sky. You want faces, not clouds.</li><li>Check the recording once a month. A camera that stopped recording in March helps nobody in December.</li><li>Tell the neighbours it is there — a visible camera deters more than a hidden one.</li></ol><p><b>Plain words:</b> a camera does not stop a thief. It tells you what happened — and makes most thieves pick the next house.</p>' },
   { k:'HOLIDAY', t:'The holiday trick', b:'<p>Most break-ins happen in the daytime, in empty homes, and the thief usually knows the house is empty before trying the door.</p><ol><li>Stop the newspaper and milk. A pile is a sign.</li><li>One light on a timer, 6:30–10:30 PM. Curtains half-drawn, not fully shut.</li><li>Ask a neighbour to park their scooter in your spot for a night, or to open and close your gate once.</li><li>Do not post "off to Ooty!" with dates until you are back. Post the photos after.</li><li>Keep the car in its usual place — or tell security it will be gone.</li></ol><p><b>Plain words:</b> you are not hiding that you left. You are making the house look like you did not.</p>' },
+  { k:'GAS', t:'Gas safety in 2 minutes', b:'<p>LPG is heavier than air — it sinks to the floor and waits for a spark. That is why the drill matters.</p><ol><li>Smell gas? Do not switch anything on or off. Do not light anything. Open windows and walk out.</li><li>Call 1906 from outside the house, on your mobile.</li><li>Check the rubber hose once a year — if it is stiff, cracked or older than 5 years, replace it.</li><li>Turn the regulator off when you travel, and every night if the cylinder is indoors.</li><li>Never store a spare cylinder in a closed cupboard.</li></ol><p><b>Plain words:</b> gas leaks are common and usually harmless — until someone flips a switch.</p>' },
+  { k:'FIRE', t:'Fire safety at home', b:'<p>Most home fires start in the kitchen, and most kitchen fires are oil fires — where water makes everything worse.</p><ol><li>Oil fire: never throw water on it. Slide a lid over the pan and turn off the gas.</li><li>Keep a bucket of sand or a fire blanket near the kitchen, not in a locked cupboard.</li><li>Test the smoke alarm on the 1st of every month. Change the battery when it chirps.</li><li>Do not charge phones on the bed. Do not overload one socket with a strip of adapters.</li><li>Know the exit in the dark. Walk it once with the lights off.</li></ol><p><b>Plain words:</b> a fire doubles in size every 30 seconds. The first minute decides everything.</p>' },
+  { k:'NEIGHBOURS', t:'Neighbours are your alarm', b:'<p>Cameras record. Neighbours act. A neighbour who knows your dates will notice the stranger at your door; a camera will only film him.</p><ol><li>Introduce yourself to at least one neighbour on your floor. Exchange numbers.</li><li>When you travel, tell them the dates and leave a spare key with them — not with the watchman alone.</li><li>Offer the same for them. It only works both ways.</li><li>Join the building WhatsApp group and actually read the security messages.</li><li>If you see something odd at a neighbour\u2019s door, say something. That is the whole system.</li></ol><p><b>Plain words:</b> security is mostly a social habit, not a gadget.</p>' }
+];
+
+function defaultState(){
+  var areas = {};
+  AREAS.forEach(function(a){
+    areas[a.id] = {};
+    a.checks.forEach(function(c){ areas[a.id][c.id] = c.done; });
+  });
+  var away = {};
+  AWAY_SEED.forEach(function(c){ away[c.id] = c.done; });
+  return {
+    v:1, seen:false, coached:false,
+    homeName:'My BTM flat',
+    areas:areas, away:away,
+    trip:{ name:'Ooty road trip', dep:'2026-12-19', ret:'2026-12-27' },
+    valuables:VAL_SEED.map(function(x){ return { id:x.id, name:x.name, amt:x.amt, where:x.where, sample:true }; }),
+    insurance:false,
+    ice:[ { id:'ice1', name:'Amma (Deepa)', num:'', sample:true }, { id:'ice2', name:'Achan (Unnikrishnan)', num:'', sample:true } ],
+    samples:true
+  };
+}
+
+var state;
+function load(){
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) { var s = JSON.parse(raw); if (s && s.v === 1) return s; }
+  } catch(e) {}
+  return defaultState();
+}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} }
+state = load();
+
+/* ---------- helpers ---------- */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<> ]/g, function(c){ "eturn {'&':'&amp;','<':'&lt;','>':'&gt;',' ':'&quot;'}[c]; }); }
+function inr(n){ return '₹' + Number(n || 0).toLocaleString('en-IN'); }
+function todayLocal(){ var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+function parseLocal(iso){ var p = String(iso || '').split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+var WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
