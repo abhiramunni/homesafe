@@ -546,3 +546,22 @@ var VAL_SEED = [
 ];
 
 var EMERGENCY = [
+  { num:'112', name:'All emergencies', sub:'Police, fire, ambulance — one number, works across India' },
+  { num:'100', name:'Police', sub:'For a break-in in progress or a suspicious stranger' },
+  { num:'101', name:'Fire', sub:'Fire, smoke, or a gas cylinder on fire' },
+  { num:'108', name:'Ambulance', sub:'Medical emergency — free, 24×7' },
+  { num:'1906', name:'LPG gas leak', sub:'Smell gas? Call from outside, never from the kitchen' },
+  { num:'1912', name:'KSEB — power', sub:'Kerala electricity faults and outages' }
+];
+
+var SIGNS = [
+  { t:'You smell gas', p:'That rotten-egg smell is added on purpose so you notice it. Do not switch anything on or off — even a light switch can spark.', d:'Open every window, walk outside, call 1906 from the street.' },
+  { t:'The door is open — or the lock is marked', p:'Scratches around the keyhole, a door that was locked and now is not, or a window that was shut and now is open.', d:'Do not go inside. Call 112 from outside and wait.' },
+  { t:'The smoke alarm goes off at 3 AM', p:'Alarms do not go off for fun at night. Check for smoke at the door — feel it with the back of your hand before opening.', d:'If there is smoke, get everyone out and call 101.' },
+  { t:'A stranger asks to come in', p:'"Meter reading", "delivery", "checking the gas" — real workers carry an ID and do not mind waiting outside while you verify.', d:'Use the door chain. Call the company on the number you already have.' }
+];
+
+var GUIDES = [
+  { k:'LOCKS', t:'Deadbolt vs latch', b:'<p>A latch is the spring bolt that clicks when you shut the door. It can be slipped open with a stiff card in seconds.</p><p>A deadbolt is the solid bolt you turn with a key. It cannot be slipped — it has to be forced or picked.</p><ol><li>If your main door has only a latch, add a deadbolt. A decent one costs ₹800–₹2,000 fitted.</li><li>Turn the deadbolt every time you leave, and every night. A deadbolt you do not use is a decoration.</li><li>Check the strike plate screws — they should be 7 cm long, biting into the wall frame, not just the door frame.</li></ol><p><b>Plain words:</b> latch = keeps the door shut. Deadbolt = keeps people out.</p>' },
+  { k:'CCTV', t:'CCTV on a budget', b:'<p>You do not need a 16-camera system. One good camera over the front door and one over the balcony covers most flats.</p><ol><li>Buy a camera with night vision and a microSD card slot — ₹1,500–₹3,000 each is enough.</li><li>Point it at the approach, not the sky. You want faces, not clouds.</li><li>Check the recording once a month. A camera that stopped recording in March helps nobody in December.</li><li>Tell the neighbours it is there — a visible camera deters more than a hidden one.</li></ol><p><b>Plain words:</b> a camera does not stop a thief. It tells you what happened — and makes most thieves pick the next house.</p>' },
+  { k:'HOLIDAY', t:'The holiday trick', b:'<p>Most break-ins happen in the daytime, in empty homes, and the thief usually knows the house is empty before trying the door.</p><ol><li>Stop the newspaper and milk. A pile is a sign.</li><li>One light on a timer, 6:30–10:30 PM. Curtains half-drawn, not fully shut.</li><li>Ask a neighbour to park their scooter in your spot for a night, or to open and close your gate once.</li><li>Do not post "off to Ooty!" with dates until you are back. Post the photos after.</li><li>Keep the car in its usual place — or tell security it will be gone.</li></ol><p><b>Plain words:</b> you are not hiding that you left. You are making the house look like you did not.</p>' },
