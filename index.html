@@ -887,3 +887,88 @@ $('copyBtn').addEventListener('click', function(){
     'Away jobs done: ' + a.done + ' of ' + a.total,
     'Valuables: ' + inr(total) + ' total, ' + inr(atHome) + ' at home',
     'Home insurance: ' + (state.insurance ? 'yes' : 'not on file'),
+    'Emergency: 112 (all), 100 police, 101 fire, 108 ambulance, 1906 gas leak'];
+  var txt = lines.join('\n');
+  function done(){ toast('Summary copied.');}
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(done, function(){ fallbackCopy(txt); done();});
+} else { fallbackCopy(txt); done();}
+});
+function fallbackCopy(txt){
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+} catch(e) {}
+}
+$('removeSamplesBtn').addEventListener('click', function(){
+  if (!state.samples) { toast('Sample data is already gone.'); return;}
+  state.valuables = state.valuables.filter(function(v){ return!v.sample;});
+  state.ice = state.ice.filter(function(p){ return!p.sample;});
+  state.samples = false;
+  save(); renderValuables(); renderEmergency();
+  toast('Samples removed — it is all yours now.');
+});
+var eraseArm = false;
+$('eraseBtn').addEventListener('click', function(){
+  if (!eraseArm) {
+    eraseArm = true;
+    $('eraseBtn').textContent = 'Tap again to erase everything';
+    setTimeout(function(){ eraseArm = false; $('eraseBtn').textContent = 'Erase everything';}, 4000);
+    return;
+}
+  try { localStorage.removeItem(KEY);} catch(e) {}
+  state = defaultState();
+  save(); renderAll();
+  $('eraseBtn').textContent = 'Erase everything';
+  eraseArm = false;
+  toast('Erased. Fresh start.');
+});
+
+/* ---------- coach ---------- */
+var COACH = [
+  { t:'Your home has a score now', x:'Thirty-six checks across eight areas. Tick what is already true and your score climbs — start with the doors and locks.'},
+  { t:'Away Mode plans the trip', x:'Tell HomeSafe when you leave and it builds your before-you-go list — newspaper, timer light, gas off, neighbour informed.'},
+  { t:'Everything stays on your device', x:'No account, no uploads. Your valuables list and emergency contacts never leave this phone.'}
+];
+var coachStep = 0;
+function showCoach(step){
+  coachStep = step;
+  $('coachStep').textContent = 'Step ' + (step + 1) + ' of 3';
+  $('coachTitle').textContent = COACH[step].t;
+  $('coachTxt').textContent = COACH[step].x;
+  var dots = $('coachDots').querySelectorAll('i');
+  dots.forEach(function(d, i){ d.className = i === step? 'on': '';});
+  $('coachNext').textContent = step === 2? 'Done': 'Next';
+}
+$('coachNext').addEventListener('click', function(){
+  if (coachStep < 2) { showCoach(coachStep + 1); return;}
+  $('coach').classList.remove('open');
+  state.coached = true; save();
+});
+$('coachSkip').addEventListener('click', function(){
+  $('coach').classList.remove('open');
+  state.coached = true; save();
+});
+
+/* ---------- intro ---------- */
+var introDone = false;
+function hideIntro(){
+  if (introDone) return;
+  introDone = true;
+  $('intro').classList.add('hide');
+  if (!state.seen) { state.seen = true; save();}
+  if (!state.coached) { setTimeout(function(){ showCoach(0); $('coach').classList.add('open');}, 450);}
+}
+$('intro').addEventListener('click', hideIntro);
+$('introSkip').addEventListener('click', function(ev){ ev.stopPropagation(); hideIntro();});
+$('intro').addEventListener('keydown', function(ev){ if (ev.key === 'Enter' || ev.key === ' ') hideIntro();});
+setTimeout(hideIntro, state.seen? 1200: 4000);
+
+/* ---------- init ---------- */
+renderAll();
+window.HomeSafe = { state:function(){ return state;}, totals:totals, areaStats:areaStats, gradeFor:gradeFor, weakestArea:weakestArea, AREAS:AREAS, AWAY_SEED:AWAY_SEED, GUIDES:GUIDES, hideIntro:hideIntro};
+</script>
+</body>
+</html>
