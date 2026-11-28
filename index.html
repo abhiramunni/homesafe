@@ -672,3 +672,55 @@ function renderAway(){
   var html = '';
   AWAY_SEED.forEach(function(c){
     var done = !!state.away[c.id];
+    html += '<label class="chk' + (done ? ' done' : '') + '" data-away="' + c.id + '"><input type="checkbox"' + (done ? ' checked' : '') + '><span class="box">' + CHECK + '</span><span><span class="t">' + esc(c.t) + '</span><span class="w">' + esc(c.w) + '</span></span></label>';
+  });
+  $('awayList').innerHTML = html;
+}
+
+/* ---------- render: audit ---------- */
+function renderAreas(){
+  /* Preserve which areas the user has open across re-renders. */
+  var openIds = {};
+  document.querySelectorAll('#areaList .area.open').forEach(function(el){ openIds[el.getAttribute('data-area')] = true; });
+  var firstRender = !document.querySelectorAll('#areaList .area').length;
+  var html = '';
+  AREAS.forEach(function(a, idx){
+    var s = areaStats(a), pct = Math.round(s.pct * 100);
+    var isOpen = firstRender ? idx === 0 : !!openIds[a.id];
+    html += '<div class="area' + (isOpen ? ' open' : '') + '" data-area="' + a.id + '">';
+    html += '<button class="area-h" type="button" data-toggle="' + a.id + '">';
+    html += '<span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a97a35" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' + a.icon + '"/></svg></span>';
+    html += '<span class="tt"><b>' + esc(a.name) + '</b><span>' + s.done + ' of ' + s.total + ' checks done</span></span>';
+    html += '<span class="pct">' + pct + '%</span>';
+    html += '<svg class="chev" width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 6.5 L9 11.5 L14 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    html += '</button>';
+    html += '<div class="mini"><i style="width:' + pct + '%"></i></div>';
+    html += '<div class="area-b">';
+    a.checks.forEach(function(c){
+      var done = !!state.areas[a.id][c.id];
+      html += '<label class="a-chk' + (done ? ' done' : '') + '" data-chk="' + a.id + ':' + c.id + '"><input type="checkbox"' + (done ? ' checked' : '') + '><span class="box">' + CHECK + '</span><span><span class="t">' + esc(c.t) + '</span><span class="w">' + esc(c.w) + '</span></span></label>';
+    });
+    html += '</div></div>';
+  });
+  $('areaList').innerHTML = html;
+}
+
+/* ---------- render: valuables ---------- */
+function renderValuables(){
+  var html = '', total = 0, atHome = 0, locker = 0;
+  state.valuables.forEach(function(v){
+    total += +v.amt || 0;
+    if (v.where === 'locker') locker += +v.amt || 0; else atHome += +v.amt || 0;
+    html += '<div class="row"><div class="nm"><b>' + esc(v.name) + '</b><span>' + (v.sample ? 'Sample · ' : '') + (v.where === 'locker' ? 'Bank locker' : 'At home') + '</span></div>'
+      + '<span class="pill ' + (v.where === 'locker' ? 'locker' : 'home') + '">' + (v.where === 'locker' ? 'LOCKER' : 'AT HOME') + '</span>'
+      + '<span class="amt">' + inr(v.amt) + '</span>'
+      + '<button class="icon-btn" type="button" data-delval="' + v.id + '" aria-label="Remove ' + esc(v.name) + '"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 2.5l9 9M11.5 2.5l-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>';
+  });
+  if (!state.valuables.length) html = '<div class="row"><div class="nm"><span>No valuables listed yet. Add your first one below.</span></div></div>';
+  $('valList').innerHTML = html;
+  $('valTotal').textContent = inr(total);
+  $('statVal').textContent = inr(atHome);
+  $('statValSub').textContent = inr(locker) + ' safe in the locker';
+  $('insAtHome').textContent = inr(atHome);
+  $('insTxt').textContent = state.insurance
+    ? 'Marked as insured. Keep the policy number with your scanned documents — and check the theft clause once a year.'
