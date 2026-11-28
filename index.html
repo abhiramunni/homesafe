@@ -603,7 +603,7 @@ state = load();
 
 /* ---------- helpers ---------- */
 function $(id){ return document.getElementById(id); }
-function esc(s){ return String(s == null ? '' : s).replace(/[&<> ]/g, function(c){ "eturn {'&':'&amp;','<':'&lt;','>':'&gt;',' ':'&quot;'}[c]; }); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function inr(n){ return '₹' + Number(n || 0).toLocaleString('en-IN'); }
 function todayLocal(){ var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
 function parseLocal(iso){ var p = String(iso || '').split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
