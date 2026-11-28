@@ -294,3 +294,64 @@ footer{margin:44px 0 30px;text-align:center;color:var(--ink3);font-size:13px;lin
     <div class="score-body">
       <h2 id="scoreHead">A few gaps — worth an hour this weekend.</h2>
       <span class="grade" id="scoreGrade">A FEW GAPS</span>
+      <p id="scoreLine">You have done <b>15 of 36 checks</b>. Weakest area: <b>Lights &amp; looking lived-in — 1 of 4</b>. The quickest wins are a timer light and telling one neighbour your travel dates.</p>
+      <div class="cta">
+        <button class="btn btn-pri" type="button" id="startAuditBtn">Start the audit</button>
+        <button class="btn btn-sec" type="button" id="awayBtn">Plan my trip away</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat"><div class="lbl">Security score</div><b id="statScore">42%</b><span id="statScoreSub">15 of 36 checks done</span></div>
+    <div class="stat"><div class="lbl">Away in</div><b id="statAway">21 days</b><span id="statAwaySub">Ooty road trip · 19 Dec</span></div>
+    <div class="stat"><div class="lbl">Valuables at home</div><b id="statVal">₹1,48,000</b><span id="statValSub">₹60,000 safe in the locker</span></div>
+    <div class="stat"><div class="lbl">Away checklist</div><b id="statAwayChk">2 / 8</b><span>jobs done before you leave</span></div>
+  </div>
+  <!-- AWAY MODE -->
+  <section id="awaySec">
+    <div class="sec-h"><span class="n">01</span><h2>Away Mode — leaving home empty?</h2></div>
+    <p class="sec-sub">Tell HomeSafe when you leave and it builds your before-you-go list. A home that looks lived-in is a home most thieves walk past.</p>
+    <div class="away">
+      <div>
+        <span class="eyebrow" style="color:#f6c453">NEXT TRIP AWAY</span>
+        <h3 id="tripName">Ooty road trip</h3>
+        <div class="dates" id="tripDates">Leaving Sat, 19 Dec 2026 · Back Sun, 27 Dec 2026 · 8 nights away</div>
+        <div class="cd">
+          <div><b id="cdD">21</b><span>days</span></div>
+          <div><b id="cdH">00</b><span>hours</span></div>
+          <div><b id="cdM">00</b><span>mins</span></div>
+          <div><b id="cdS">00</b><span>secs</span></div>
+        </div>
+        <div class="bar"><i id="awayBar" style="width:25%"></i></div>
+        <p class="small" style="margin-top:10px;color:#e8d3a8" id="awayProgTxt">2 of 8 away jobs done — 6 left before you leave.</p>
+        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-pri" type="button" id="editTripBtn" style="background:linear-gradient(135deg,#f6c453,#e08a1e)">Change trip dates</button>
+        </div>
+      </div>
+      <div class="away-list">
+        <h4>Before you lock up</h4>
+        <div id="awayList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUDIT SPINE -->
+  <section id="auditSec">
+    <div class="sec-h"><span class="n">02</span><h2>The security audit</h2></div>
+    <p class="sec-sub">Eight areas, thirty-six checks. Tap an area to open it — every check says why it matters, in plain words. Your score updates as you tick.</p>
+    <div id="areaList"></div>
+  </section>
+  <!-- VALUABLES -->
+  <section id="valSec">
+    <div class="sec-h"><span class="n">03</span><h2>Valuables — know what&rsquo;s where</h2></div>
+    <p class="sec-sub">If something ever goes missing, the first question the police ask is &ldquo;what, and what was it worth?&rdquo; Write it down now, while it&rsquo;s calm.</p>
+    <div class="val-grid">
+      <div class="ledger">
+        <div id="valList"></div>
+        <div class="tot"><span>Total value</span><span id="valTotal">₹2,08,000</span></div>
+        <div style="padding:14px 18px">
+          <div class="add-form">
+            <input type="text" id="valName" placeholder="Item — e.g. Gold bangle" maxlength="40" aria-label="Item name">
+            <input type="number" id="valAmt" placeholder="Value ₹" min="0" max="99999999" aria-label="Value in rupees">
