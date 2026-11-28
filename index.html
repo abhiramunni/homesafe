@@ -811,3 +811,79 @@ document.addEventListener('click', function(ev){
     $('sheet').classList.add('open');
     return;
   }
+  if (t.closest && t.closest('#sheetX')) { $('sheet').classList.remove('open'); return; }
+  if (t.closest && t.closest('#sheet') && ev.target.id === 'sheet') { $('sheet').classList.remove('open'); return; }
+  if (t.closest && t.closest('#tripX')) { $('tripSheet').classList.remove('open'); return; }
+  if (t.closest && t.closest('#tripSheet') && ev.target.id === 'tripSheet') { $('tripSheet').classList.remove('open'); return; }
+});
+
+/* label clicks fire the input's own activation too — keep state in sync */
+document.addEventListener('change', function(ev){
+  var t = ev.target;
+  var chk = t.closest ? t.closest('[data-chk]') : null;
+  if (chk) {
+    var parts = chk.getAttribute('data-chk').split(':');
+    state.areas[parts[0]][parts[1]] = t.checked;
+    save(); renderScore(); renderAreas();
+    return;
+  }
+  var aw = t.closest ? t.closest('[data-away]') : null;
+  if (aw) {
+    state.away[aw.getAttribute('data-away')] = t.checked;
+    save(); renderAway();
+    return;
+  }
+  var ice = t.closest ? t.closest('[data-ice]') : null;
+  if (ice) {
+    var p = state.ice.filter(function(x){ return x.id === ice.getAttribute('data-ice'); })[0];
+    if (p) { p.num = ice.value.trim(); p.sample = false; save(); toast('Number saved.'); }
+    return;
+  }
+});
+
+$('startAuditBtn').addEventListener('click', function(){ safeScroll($('auditSec')); var first = document.querySelector('.area'); if (first) first.classList.add('open'); });
+$('awayBtn').addEventListener('click', function(){ safeScroll($('awaySec')); });
+$('editTripBtn').addEventListener('click', function(){
+  $('tripNameIn').value = state.trip.name || '';
+  $('tripDepIn').value = state.trip.dep;
+  $('tripRetIn').value = state.trip.ret;
+  $('tripSheet').classList.add('open');
+});
+$('tripSaveBtn').addEventListener('click', function(){
+  var nm = $('tripNameIn').value.trim() || 'Trip away';
+  var dep = $('tripDepIn').value || '2026-12-19';
+  var ret = $('tripRetIn').value || dep;
+  state.trip = { name:nm, dep:dep, ret:ret };
+  save(); renderAway(); tick();
+  $('tripSheet').classList.remove('open');
+  toast('Trip saved — ' + nm + '.');
+});
+$('valAddBtn').addEventListener('click', function(){
+  var nm = $('valName').value.trim();
+  var amt = parseInt($('valAmt').value, 10);
+  if (!nm) { toast('Give the item a name first.'); return; }
+  if (!amt || amt <= 0) { toast('Add a value in rupees.'); return; }
+  state.valuables.push({ id:'vl' + Date.now(), name:nm, amt:amt, where:$('valWhere').value, sample:false });
+  $('valName').value = ''; $('valAmt').value = '';
+  save(); renderValuables(); toast('Added to your valuables.');
+});
+$('insBtn').addEventListener('click', function(){
+  state.insurance = !state.insurance;
+  save(); renderValuables();
+  toast(state.insurance ? 'Marked as insured.' : 'Marked as not insured.');
+});
+$('saveHomeBtn').addEventListener('click', function(){
+  var nm = $('homeName').value.trim();
+  if (!nm) { toast('Give your home a name first.'); return; }
+  state.homeName = nm; save(); toast('Home name saved.');
+});
+$('copyBtn').addEventListener('click', function(){
+  var t = totals(), a = awayStats(), pct = Math.round(t.pct * 100);
+  var total = 0, atHome = 0;
+  state.valuables.forEach(function(v){ total += +v.amt || 0; if (v.where !== 'locker') atHome += +v.amt || 0; });
+  var lines = ['HomeSafe — ' + (state.homeName || 'My home'),
+    'Security score: ' + pct + '% (' + t.done + ' of ' + t.total + ' checks)',
+    'Trip away: ' + (state.trip.name || '') + ' — leaving ' + fmtDate(state.trip.dep) + ', back ' + fmtDate(state.trip.ret),
+    'Away jobs done: ' + a.done + ' of ' + a.total,
+    'Valuables: ' + inr(total) + ' total, ' + inr(atHome) + ' at home',
+    'Home insurance: ' + (state.insurance ? 'yes' : 'not on file'),
